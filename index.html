@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Question</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+    margin-top:80px;
+    background:#e3f2fd;
+    overflow:hidden;
+    transition: background 0.2s;
+}
+
+h1{
+    font-size:34px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    position:absolute;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+    left:40%;
+    top:55%;
+    transition: transform 0.2s;
+}
+
+#no{
+    background:#f44336;
+    color:white;
+    left:55%;
+    top:55%;
+    transition:left .25s ease, top .25s ease;
+}
+
+#msg{
+    margin-top:20px;
+    font-size:22px;
+    height:30px;
+}
+
+.heart{
+    position:fixed;
+    color:red;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>I’m worth trillions and still broke somehow… so u dropping that 1cr … right?</h1>
+<div id="msg"></div>
+
+<button id="yes">YES</button>
+<button id="no">NO</button>
+
+<audio id="boing" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+<audio id="cheer" src="https://www.soundjay.com/human/cheer-01.wav"></audio>
+
+<script>
+
+let messages=[
+"Are you sure? 🤨",
+"Think again 😏",
+"Wrong choice 😌",
+"You can’t catch me 😜",
+"No option disabled 😆",
+"Try harder 😂"
+];
+
+const noBtn=document.getElementById("no");
+
+/* SMART SMOOTH DODGE */
+noBtn.addEventListener("mousemove",(e)=>{
+    document.getElementById("boing").play();
+
+    const rect=noBtn.getBoundingClientRect();
+
+    let dx=(rect.x+rect.width/2)-e.clientX;
+    let dy=(rect.y+rect.height/2)-e.clientY;
+
+    let newX=rect.x+dx;
+    let newY=rect.y+dy;
+
+    newX=Math.max(0,Math.min(window.innerWidth-100,newX));
+    newY=Math.max(0,Math.min(window.innerHeight-50,newY));
+
+    noBtn.style.left=newX+"px";
+    noBtn.style.top=newY+"px";
+
+    msg.innerText=messages[Math.floor(Math.random()*messages.length)];
+});
+
+
+/* YES BUTTON GROWS */
+let scale=1;
+yes.addEventListener("mouseover",()=>{
+    scale+=0.15;
+    yes.style.transform=`scale(${scale})`;
+});
+
+
+/* BACKGROUND REACTS */
+document.addEventListener("mousemove",(e)=>{
+    let x=e.clientX/window.innerWidth*60;
+    let y=e.clientY/window.innerHeight*60;
+
+    document.body.style.background=
+    `rgb(${200+x}, ${180+y}, 255)`; 
+});
+
+/* YES CLICK CELEBRATION */
+yes.addEventListener("click",()=>{
+    cheer.play();
+    document.body.innerHTML=`
+    <h1>I KNEW IT 💖</h1>
+    <h2>That’s so nice of you 😌</h2>
+    `;
+    confetti();
+    hearts();
+});
+
+
+/* CONFETTI */
+function confetti(){
+    for(let i=0;i<120;i++){
+        let c=document.createElement("div");
+        c.style.position="fixed";
+        c.style.width="10px";
+        c.style.height="10px";
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        c.style.left=Math.random()*100+"vw";
+        c.style.top="-10px";
+        c.style.transition="3s linear";
+        document.body.appendChild(c);
+        setTimeout(()=>c.style.top="100vh",10);
+    }
+}
+
+
+/* HEARTS */
+function hearts(){
+    setInterval(()=>{
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(Math.random()*20+20)+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),4000);
+    },300);
+}
+
+</script>
+</body>
+</html>
